@@ -155,7 +155,9 @@ def solve_or(inst):
     c = -np.array(inst.weights, dtype=float)
     a = np.array(rows).reshape(len(rows), n)
     lp = linprog(c, A_ub=a, b_ub=np.array(hi), bounds=[(0, 1)] * n, method="highs")
-    mip = milp(c, constraints=LinearConstraint(a, np.array(lo), np.array(hi)), integrality=np.ones(n), bounds=Bounds(0, 1))
+    mip = milp(c, constraints=LinearConstraint(a, np.array(lo), np.array(hi)), integrality=np.ones(n), bounds=Bounds(0, 1), options={"mip_rel_gap": 0.0})
+    if mip.status != 0:
+        raise RuntimeError(f"Auswahl-MILP nicht gelöst: {mip.message}")
     chosen = tuple(bool(round(v)) for v in mip.x)
     frac = int(np.sum((lp.x > 1e-6) & (lp.x < 1 - 1e-6)))
     return round(-mip.fun), chosen, -lp.fun, frac
