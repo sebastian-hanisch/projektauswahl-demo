@@ -14,7 +14,7 @@ NETS = {
     "shared": "Gemeinsames Verteilzentrum (3 Filialen, 1 DC)",
     "chain": "Kette Filiale - DC - Werk",
     "dud": "Nichts lohnt (zwei Filialen)",
-    "trap": "Greedy-Falle (3 Filialen, 2 DCs)",
+    "trap": "Einzelprüfung scheitert (3 Filialen, 2 DCs)",
     "either": "Eine Anlage genügt (Negativkontrolle)",
 }
 DEFAULT_NET = "random"
@@ -43,7 +43,7 @@ PRESETS = {
     "🤝 Gemeinsames DC": {**_BASE, "net": "shared"},
     "⛓️ Kette": {**_BASE, "net": "chain"},
     "🕳️ Nichts lohnt": {**_BASE, "net": "dud"},
-    "🎯 Greedy-Falle": {**_BASE, "net": "trap"},
+    "🎯 Einzelprüfung scheitert": {**_BASE, "net": "trap"},
     "🔀 Mehrere beste Schnitte": {**_BASE, "seed": 21},
     "🔂 Eine genügt": {**_BASE, "net": "either"},
     "🏗️ Große Instanz": {**_BASE, "p": 6, "d": 8, "s": 24, "fan": 3, "cost": 200, "seed": 2},
@@ -54,7 +54,7 @@ PRESET_HELP = {
     "🤝 Gemeinsames DC": "Ein Verteilzentrum (Kosten 10), drei Filialen mit Erlös 6, 7 und 3: jede allein verliert, zusammen gewinnen sie 16 - 10 = 6. Projektweise Einzelprüfung wählt nichts und findet 0.",
     "⛓️ Kette": "Eine Filiale (Erlös 20) setzt ein Verteilzentrum (Kosten 8) voraus, das ein Werk (Kosten 9) voraussetzt: Gewinn 3, aber nur mit der ganzen Kette. Alle Verfahren finden ihn.",
     "🕳️ Nichts lohnt": "Zwei Filialen (Erlös 5 und 4) mit je einem eigenen Verteilzentrum (Kosten 6 und 5): die beste Auswahl ist die leere, Gewinn 0. Alles nehmen verliert 2.",
-    "🎯 Greedy-Falle": "Zwei Verteilzentren (je 10), drei Filialen mit Erlös 11, 6 und 9 (die zweite braucht beide DCs): der Schnitt wählt alle drei und gewinnt 6, projektweise Einzelprüfung nur die erste (Gewinn 1).",
+    "🎯 Einzelprüfung scheitert": "Zwei Verteilzentren (je 10), drei Filialen mit Erlös 11, 6 und 9 (die zweite braucht beide DCs): der Schnitt wählt alle drei und gewinnt 6, projektweise Einzelprüfung nur die erste (Gewinn 1). Ressourcen-Greedy findet hier ebenfalls 6.",
     "🔀 Mehrere beste Schnitte": "5 von 8 Filialen mit Gewinn 7. Es gibt eine zweite beste Auswahl, die zusätzlich W1, D1, F1, F2 und F3 nimmt und denselben Gewinn 7 hat: kleinste und größte Quellseite des Schnitts fallen nicht zusammen. Ressourcen-Greedy und Einzelprüfung finden 0.",
     "🔂 Eine genügt": "Eine Filiale (Erlös 10) mit zwei Verteilzentren zu je 6 als Alternativen. Der Schnitt verlangt beide (Kette 12) und wählt nichts; mit „eine genügt“ (MIP) ist der Gewinn 4. Hier hört das Schnittmodell auf.",
     "🏗️ Große Instanz": "6 Werke, 8 Verteilzentren, 24 Filialen, Kosten 200 %: 19 von 24 Filialen mit Gewinn 24 (Erlös 648, Kosten 624); Ressourcen-Greedy findet 0, Alles nehmen verliert 11. Mehrere beste Auswahlen; Dinic braucht 37 Wege und durchsucht 1328 Kanten.",

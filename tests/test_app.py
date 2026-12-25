@@ -17,7 +17,7 @@ EXPECTED = {
     "🤝 Gemeinsames DC": "Es lohnt sich für **alle 3** Filialen: Gewinn 6",
     "⛓️ Kette": "Es lohnt sich für **alle 1** Filialen: Gewinn 3",
     "🕳️ Nichts lohnt": "Nichts lohnt sich",
-    "🎯 Greedy-Falle": "Es lohnt sich für **alle 3** Filialen: Gewinn 6",
+    "🎯 Einzelprüfung scheitert": "Es lohnt sich für **alle 3** Filialen: Gewinn 6",
     "🔀 Mehrere beste Schnitte": "Optimal: **5 von 8** Filialen mit Gewinn 7",
     "🔂 Eine genügt": "Nichts lohnt sich",
     "🏗️ Große Instanz": "Optimal: **19 von 24** Filialen mit Gewinn 24",

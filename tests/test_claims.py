@@ -21,7 +21,7 @@ def _chosen(a):
 
 
 def test_teaching_examples_by_hand():
-    """Gemeinsames DC: 6 (jede Filiale allein verliert); Kette: 3; Nichts lohnt: 0, Alles nehmen -2; Greedy-Falle: 6 gegen 1 der Einzelprüfung; Eine genügt: Schnitt 0, MIP 4."""
+    """Gemeinsames DC: 6 (jede Filiale allein verliert); Kette: 3; Nichts lohnt: 0, Alles nehmen -2; Einzelprüfung scheitert: 6 gegen 1 (Ressourcen-Greedy 6); Eine genügt: Schnitt 0, MIP 4."""
     shared = _analyse("🤝 Gemeinsames DC")
     assert shared["values"] == {"optimum": 6, "resources": 6, "projects": 0, "all": 6, "nothing": 0}
     assert shared["inst"].weights == (6, 7, 3, -10) and all(w + -10 < 0 for w in (6, 7, 3))
@@ -29,8 +29,8 @@ def test_teaching_examples_by_hand():
     assert chain["values"]["optimum"] == 3 and chain["values"]["projects"] == 3 and chain["values"]["resources"] == 3
     dud = _analyse("🕳️ Nichts lohnt")
     assert dud["values"]["optimum"] == 0 and dud["values"]["all"] == -2 and dud["values"]["projects"] == 0 and not any(dud["sol"].chosen)
-    trap = _analyse("🎯 Greedy-Falle")
-    assert trap["values"]["optimum"] == 6 and trap["values"]["projects"] == 1 and sum(trap["sol"].chosen) == 5
+    trap = _analyse("🎯 Einzelprüfung scheitert")
+    assert trap["values"]["optimum"] == 6 and trap["values"]["projects"] == 1 and trap["values"]["resources"] == 6 and sum(trap["sol"].chosen) == 5
     either = _analyse("🔂 Eine genügt")
     assert either["values"]["optimum"] == 0 and cl.solve_or(either["inst"])[0] == 4
 
@@ -114,7 +114,7 @@ def test_one_of_several_prerequisites_is_no_longer_a_cut():
 
 def test_scaling_dinic_pulls_away_from_edmonds_karp():
     """Durchsuchte Kanten (Mittel über 10 Netze je Größe): 13 Knoten Dinic 179, Edmonds-Karp 239, Ford-Fulkerson 165 (die Tiefensuche ist hier sogar etwas sparsamer als Dinic); 19 Knoten Faktor Edmonds-Karp / Dinic 1,6;
-    366 Knoten Faktor 19 (Dinic 9146 gegen 172 817); das LP der Auswahl braucht auf jeder Größe wenige Millisekunden."""
+    366 Knoten Faktor 19 (Dinic 9146 gegen 172 817); das LP der Auswahl braucht auf jeder Größe unter 0,1 s."""
     rows = ev.scaling()
     small, mid, big = rows[0], rows[1], rows[-1]
     assert round(small["n"]) == 13 and small["dinic"] == pytest.approx(179, abs=8) and small["bfs"] == pytest.approx(239, abs=8) and small["dfs"] == pytest.approx(165, abs=8) and small["dfs"] < small["dinic"]

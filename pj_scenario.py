@@ -182,8 +182,8 @@ def dud():
 
 
 def greedy_trap():
-    """Schrittweises Greedy scheitert an der Reihenfolge: zwei DCs (Kosten 10 und 10); Filiale A (Erlös 11) braucht nur DC 1, Filiale B (Erlös 6) braucht DC 1 und DC 2, Filiale C (Erlös 9)
-    braucht DC 2. Einzeln lohnt nur A (+1) und C (-1, nein), B (-14); zusammen A + B + C: 26 - 20 = 6, A + C: 20 - 20 = 0, nur A: 1. Optimum 6."""
+    """Die Einzelprüfung scheitert an geteilten Kosten (das Ressourcen-Greedy findet hier das Optimum): zwei DCs (Kosten 10 und 10); Filiale A (Erlös 11) braucht nur DC 1, Filiale B (Erlös 6) braucht DC 1 und DC 2, Filiale C (Erlös 9)
+    braucht DC 2. Einzeln: A +1, C -1, B -14, also wählt die Einzelprüfung nur A; zusammen A + B + C: 26 - 20 = 6, A + C: 20 - 20 = 0, nur A: 1. Optimum 6."""
     names = ["Filiale A", "Filiale B", "Filiale C", "DC 1", "DC 2"]
     return _teaching(names, ["project"] * 3 + ["resource"] * 2, [11, 6, 9, -10, -10],
                      [(0, 3), (1, 3), (1, 4), (2, 4)], [(15, 76), (50, 76), (85, 76), (30, 30), (70, 30)])

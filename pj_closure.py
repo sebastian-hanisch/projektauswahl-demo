@@ -213,7 +213,6 @@ def greedy_resources(inst):
             break
         opened |= best_add
         taken |= set(best_enabled)
-    chosen = _closure_of(inst, taken) | opened if taken else set()
     chosen = _closure_of(inst, taken)
     return tuple(i in chosen for i in range(inst.n))
 

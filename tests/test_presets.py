@@ -48,7 +48,7 @@ def test_defaults_equal_the_random_net_preset():
 
 
 def test_fixed_presets_hide_the_random_controls():
-    assert {n for n, p in C.PRESETS.items() if p["net"] in C.FIXED_NETS} == {"🤝 Gemeinsames DC", "⛓️ Kette", "🕳️ Nichts lohnt", "🎯 Greedy-Falle", "🔂 Eine genügt"}
+    assert {n for n, p in C.PRESETS.items() if p["net"] in C.FIXED_NETS} == {"🤝 Gemeinsames DC", "⛓️ Kette", "🕳️ Nichts lohnt", "🎯 Einzelprüfung scheitert", "🔂 Eine genügt"}
 
 
 def test_the_presets_show_both_good_and_bad_news():

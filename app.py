@@ -105,7 +105,7 @@ with st.sidebar:
     st.header("⚙️ Einstellungen")
     net_key = st.selectbox(
         "Beispiel", list(C.NETS), key="net_select", format_func=lambda k: C.NETS[k],
-        help="Ein zufälliges Distributionsnetz oder eines der festen Beispiele: gemeinsames DC (jede Filiale allein verliert, zusammen gewinnen sie), Kette, Nichts lohnt, Greedy-Falle und die Negativkontrolle „eine Anlage genügt“.",
+        help="Ein zufälliges Distributionsnetz oder eines der festen Beispiele: gemeinsames DC (jede Filiale allein verliert, zusammen gewinnen sie), Kette, Nichts lohnt, „Einzelprüfung scheitert“ und die Negativkontrolle „eine Anlage genügt“.",
     )
     algorithm = st.radio(
         "Flussverfahren", list(C.ALGORITHMS), key="algorithm_radio", format_func=lambda k: C.ALGORITHMS[k],
@@ -267,7 +267,7 @@ sw = _sweep(params)
 sm1, sm2, sm3 = st.columns(3)
 sm1.metric("Verschiedene Auswahlen", f"{sw['distinct']}", help="Wie viele verschiedene beste Auswahlen die 61 Erlösniveaus ergeben.")
 sm2.metric("Größter Sprung", f"{sw['max_jump']} Knoten", help="Größte Zahl an Knoten, die zwischen zwei benachbarten Erlösniveaus (5 Prozentpunkte) auf einmal dazukommen.")
-sm3.metric("Geschachtelt", "ja" if sw["nested"] else "nein", help="Jede Auswahl ist in der nächsten enthalten (Satz von Gallo, Grigoriadis und Tarjan).")
+sm3.metric("Geschachtelt", "ja" if sw["nested"] else "nein", help="Jede Auswahl ist in der nächsten enthalten: wachsen nur die Erlöse, nimmt die kleinste beste Auswahl nichts weg.")
 st.plotly_chart(build_sweep(sw, inst, current_percent=100), width="stretch", key="sweep_chart")
 st.caption("Oben: eine Zeile je Knoten, grün = in der besten Auswahl bei diesem Erlösniveau; die grünen Flächen wachsen nur nach rechts. Unten der Gewinn. Die rote Linie markiert 100 %, den Ausgangswert.")
 if net_key not in C.FIXED_NETS:
@@ -306,7 +306,7 @@ if st.session_state.get("scaling_on"):
     st.table({"Werke / DCs / Filialen": [f"{r['P']} / {r['D']} / {r['S']}" for r in sc_rows], "Knoten": [_f(r["n"], 0) for r in sc_rows], "Kanten": [_f(r["m"], 0) for r in sc_rows],
               "Dinic": [_int(r["dinic"]) for r in sc_rows], "Edmonds-Karp": [_int(r["bfs"]) for r in sc_rows], "Ford-Fulkerson": [_int(r["dfs"]) for r in sc_rows],
               "Edmonds-Karp ÷ Dinic": [_f(r["bfs"] / r["dinic"], 1) for r in sc_rows], "LP (Millisekunden)": [_f(1000 * r["lp_seconds"], 1) for r in sc_rows]})
-    st.caption("Mittel über 10 feste Netze je Größe (Kosten 100 %). Dinic wächst am langsamsten; der Abstand zu Edmonds-Karp wächst von etwa dem 1,3-Fachen auf das 19-Fache. Bei den kleinsten Netzen ist die Tiefensuche (Ford-Fulkerson) sogar etwas sparsamer als Dinic (165 gegen 179 Kanten). Das LP der Auswahl ist auf allen Größen in wenigen Millisekunden gelöst: für die Auswahl allein bringt der Schnitt keinen Zeitvorteil, er liefert aber den Fluss als Zertifikat und die Preisreihe billig.")
+    st.caption("Mittel über 10 feste Netze je Größe (Kosten 100 %). Dinic wächst am langsamsten; der Abstand zu Edmonds-Karp wächst von etwa dem 1,3-Fachen auf das 19-Fache. Bei den kleinsten Netzen ist die Tiefensuche (Ford-Fulkerson) sogar etwas sparsamer als Dinic (165 gegen 179 Kanten). Die Spalte „LP (Millisekunden)“ zeigt die Zeit von HiGHS für das LP der Auswahl, gemessen auf dem Rechner, auf dem die App läuft. Die Flussverfahren werden nur in durchsuchten Kanten gezählt, nicht in Sekunden; ein Zeitvergleich mit dem LP fehlt. Der Schnitt liefert zusätzlich den Fluss als Zertifikat.")
 
 st.subheader("🔬 Stimmt die Auswahl wirklich?")
 st.caption("Gegenprobe auf kleinen Netzen (11 Knoten): alle 2048 Auswahlen durchprobieren und mit dem Schnitt und dem LP vergleichen.")
@@ -352,7 +352,7 @@ Also ist $S$ genau dann ein minimaler Schnitt, wenn $S$ eine gewichtsmaximale ab
 
 **Ganzzahligkeit.** Die Matrix $x_i-x_j\le 0$ ist eine Netzwerkmatrix (total unimodular): das LP hat ganzzahlige Ecken, und der Schnitt löst es in Polynomialzeit. Mit „eine genügt“ ($x_i\le\sum_{j\in N(i)}x_j$) geht das verloren.
 
-**Preisreihe.** Skaliert man alle Erlöse mit $\theta$, wachsen die Quellkapazitäten monoton in $\theta$; die kleinsten minimalen Schnitte sind dann geschachtelt (Gallo, Grigoriadis, Tarjan 1989), und alle Auswahlen zu allen $\theta$ berechnet man mit einem Fluss.
+**Preisreihe.** Skaliert man alle Erlöse mit $\theta$, wachsen die Quellkapazitäten monoton in $\theta$; die kleinsten minimalen Schnitte sind dann geschachtelt. Ein parametrisches Verfahren für solche Schnitte geben Gallo, Grigoriadis und Tarjan (1989) an (zitiert nach Hochbaum 2004, auf Push-Relabel aufbauend); diese Demo nutzt es nicht, sie rechnet jede der 61 Erlösstufen mit einem eigenen Fluss.
 
 **Vergleichsverfahren.** Einzelprüfung: wähle $i\in V^+$ mit $w_i+\sum_{j\in \mathrm{Kette}(i)\setminus i}w_j>0$ samt Ketten. Ressourcen-Greedy: öffne wiederholt die Anlage $r\in V^-$ samt Voraussetzungen mit dem größten Gewinn (Erlöse aller damit vollständig freigeschalteten Filialen minus neue Kosten), solange er positiv ist.
 
