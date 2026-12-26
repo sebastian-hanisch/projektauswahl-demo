@@ -69,6 +69,17 @@ Einzeln gerechnet lohnt sich fast keine Filiale, gemeinsam fast alle - welche Au
 und ein **minimaler Schnitt** trennt die gewählte von der nicht gewählten Menge (Picard 1976). Diese Demo zeigt den Bau des Netzes, den Schnitt, wie einfachere Verfahren an gemeinsamen Kosten scheitern - und wo das Modell endet: sobald **eine** Anlage genügt, ist es kein Schnittproblem mehr.
 """
 )
+
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/projekte-auswaehlen-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Mehrere Filialen teilen sich Verteilzentren und Werke. Jede Filiale bringt etwas ein, jedes Verteilzentrum und jedes Werk kostet etwas, und eine Filiale läuft nur, wenn **alles** läuft, was sie braucht. Gesucht ist die Auswahl mit dem größten Gewinn. Wer jede Filiale einzeln prüft, übersieht Verteilzentren, die sich erst für mehrere Filialen zusammen lohnen. Die Demo baut daraus ein **Hilfsnetz**, eine Art Rohrnetz: Erlöse fließen hinein, Kosten fließen ab. Ein **minimaler Schnitt** trennt die gewählten von den nicht gewählten Teilen. Die Demo vergleicht ihn mit einfacheren Regeln und zeigt, wo er aufhört: sobald eines von mehreren Verteilzentren genügt. Alle Daten sind erfunden.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/projekte-auswaehlen-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
 st.caption(
     "Anders als die Fall-Demos im Portfolio, die an einem Anwendungsfall mehrere Verfahren vergleichen, zeigt diese Demo - erste Erweiterung der Netzwerkfluss-Linie der \"Konzepte\"-Reihe, Kind von Edmonds-Karp und Dinic - **ein** Verfahren an einem wachsenden Beispiel. "
     "Bisher war der Schnitt nur der Beweis des maximalen Flusses; hier ist er das **Modell**. Danach kam **Graph Cuts** (gebaut: graph-cuts-demo; binäre Beschriftung mit Glattheitsstrafe, Boykov-Kolmogorov)."
@@ -339,6 +350,26 @@ st.caption("Die Netzwerkfluss-Linie besteht aus den dreizehn Stücken der Hauptl
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/projekte-auswaehlen-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind Knoten mit Erlösen oder Kosten $w_i$ und Voraussetzungen $(i,j)$. Gesucht ist die Menge $C$, die mit jedem Knoten auch alle seine Voraussetzungen enthält und deren Gesamtgewicht am größten ist. Im Hilfsnetz liefert sie der minimale Schnitt.
+
+| Symbol | Bedeutung |
+|---|---|
+| $G=(V,A)$ | Knoten $V$ (Filialen, Verteilzentren, Werke) und Voraussetzungen $A$ |
+| $w_i$ | Gewicht des Knotens $i$: Erlös (positiv) oder Kosten (negativ) |
+| $x_i$ | 1, wenn $i$ gewählt ist, sonst 0 |
+| $s$, $t$ | Quelle und Senke des Hilfsnetzes |
+| $V^+$, $V^-$ | Knoten mit Erlös und Knoten mit Kosten |
+| $S$, $c(S)$ | Knoten auf der Seite der Quelle und Kapazität des zugehörigen Schnitts |
+| $W^+$ | Summe aller Erlöse |
+| $\theta$ | Faktor, mit dem in der Preisreihe alle Erlöse skaliert werden |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/projekte-auswaehlen-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Modell.** Gerichteter Graph $G=(V,A)$ mit Gewichten $w_i\in\mathbb{Z}$ und Voraussetzungen $(i,j)\in A$. Gesucht ist $C\subseteq V$ mit $(i,j)\in A,\ i\in C \Rightarrow j\in C$ (abgeschlossen), die $\sum_{i\in C} w_i$ maximiert:
